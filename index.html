@@ -1514,7 +1514,7 @@ $("#drawer").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...
 try{const m=localStorage.getItem("sl3-mode");if(m)document.documentElement.dataset.mode=m}catch(_){}
 window.addEventListener("hashchange",route);
 renderAll();route();
-try{if(!localStorage.getItem("sl-tour")&&!location.hash.slice(1))setTimeout(openWelcome,1200)}catch(_){}
+try{const fi=/[?&]intro/.test(location.search);if(fi||(!localStorage.getItem("sl-tour")&&!location.hash.slice(1)))setTimeout(openWelcome,fi?400:1200)}catch(_){}
 window.addEventListener("resize",()=>{if(tstep>=0)tourShow(tstep)});
 document.addEventListener("scroll",()=>{if(tstep<0)return;const el=$(TOUR[tstep].sel);if(!el)return;const r=el.getBoundingClientRect();$("#tourHl").style.cssText=`left:${r.left-8}px;top:${r.top-8}px;width:${r.width+16}px;height:${r.height+16}px;transition:none`},true);
 </script>
