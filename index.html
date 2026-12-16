@@ -715,6 +715,19 @@ body{font-size:15px}
 .qrow::-webkit-scrollbar{display:none}
 .qai{scroll-snap-align:start}
 .podium{margin-top:4px}.podium .ph2{align-items:center}.podium .h3x{font-size:20px!important}.qnav{width:34px;height:34px}
+.qrow{grid-auto-columns:calc((100% - 56px)/4.35)!important;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.qrow.atend{-webkit-mask-image:none;mask-image:none}
+.qrow.all{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto!important;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.qnav{width:38px;height:38px;font-size:22px}
+.pk.p1{min-height:220px!important;padding:20px 22px!important}.pk.p2{min-height:190px!important;padding:18px!important}.pk.p3{min-height:168px!important;padding:16px!important}
+.pk.p1 .big{font-size:58px!important;margin-top:12px}.pk.p2 .big{font-size:44px!important;margin-top:10px}.pk.p3 .big{font-size:34px!important;margin-top:8px}
+.pk.p1 .ph{width:76px!important;height:76px!important}.pk.p1 .ph img{width:70px!important;height:70px!important}
+.pk.p2 .ph{width:58px!important;height:58px!important}.pk.p2 .ph img{width:52px!important;height:52px!important}
+.pk.p3 .ph{width:46px!important;height:46px!important}.pk.p3 .ph img{width:40px!important;height:40px!important}
+.pk.p1 .h4x{font-size:22px!important}
+.rnum{font-size:140px!important;bottom:-22px!important}.pk.p2 .rnum{font-size:118px!important}.pk.p3 .rnum{font-size:96px!important}
+.pk .fit{margin-top:8px}
+[hidden]{display:none!important}.pk.p3 .l1,.pk.p2 .l1{padding-right:96px}
 </style>
 </head>
 <body>
@@ -1236,14 +1249,14 @@ function renderOverview(){
  ${spot}
  <section class="card today" aria-label="Needs attention"><div class="th"><h2 class="h3x">Needs attention</h2>${LEG}</div>${[...late.filter(p=>p.wait[0]!=="you"),...you].slice(0,4).map(p=>`<button class="tdi" data-sel="${p.id}"><i class="dot ${sla(p)}" title="${SLAT[sla(p)]}"></i><img class="av" src="${IMG[p.img]}" width="42" height="42" alt=""><span style="min-width:0"><b>${esc(p.n)}</b><span>${esc(p.wait[0]==="you"?p.wait[2]:"Waiting on "+IW[p.wait[0]]+": "+p.wait[2])}${p.wait[1]?`, ${p.wait[1]}d`:""}</span></span><span class="go">${p.wait[0]==="you"?"Review":"Nudge"}</span></button>`).join("")}<button class="btn" data-go="review" style="margin-top:auto;width:100%">See all ${you.length} in your queue</button></section>
  <section class="podium" aria-label="Top matches"><div class="ph2"><h2 class="h3x">Top matches right now</h2><p>Ranked by evidence, not by how they look or where they're from</p><button class="btn sm" data-go="compare" style="margin-left:auto">Compare finalists</button></div><div class="prow">${top.map((p,i)=>`<button class="pk p${i+1}" data-sel="${p.id}" style="--c:var(--${cols[i]})"><span class="rnum" aria-hidden="true">${i+1}</span><span class="medal" style="--mc:var(--${med[i][0]})"><b>${i+1}</b>${med[i][1]}</span><div class="l1"><span class="ph"><img src="${IMG[p.img]}" alt=""></span><span><span class="h4x">${esc(p.n)}</span><div class="rl">${esc(p.role)}, ${esc(p.co)}</div></span></div><div class="big">${p.m}<small>%</small></div>${skills(p,"pkp")}<span class="stg">${esc(p.s)}</span></button>`).join("")}</div></section>
- <section class="qa" aria-label="Clear your day"><div class="qah"><h2 class="h3x">Clear your day <span>Small things that stall a hire if nobody does them</span></h2><span class="qpos mono" id="qpos">1–4 of ${qa.length}</span><button class="btn icon sm qnav" data-qnav="-1" aria-label="Previous tasks">‹</button><button class="btn icon sm qnav" data-qnav="1" aria-label="More tasks">›</button></div><div class="qrow" id="qrow">${qa.map(q=>`<div class="card qai${qaDone.has(q[0])?" dn":""}" style="--k:var(--${q[2]})"><span class="qic">${IC2[q[1]]}</span><div class="qt">${q[3]}</div><div class="qs">${q[4]}</div><div class="qf"><span>${q[5]}</span><button class="btn sm" data-qa="${q[0]}">${qaDone.has(q[0])?"Done":q[6]}</button></div></div>`).join("")}</div></section>
+ <section class="qa" aria-label="Clear your day"><div class="qah"><h2 class="h3x">Clear your day <span>Small things that stall a hire if nobody does them</span></h2><span class="qpos mono" id="qpos">1–4 of ${qa.length}</span><button class="btn sm" data-qall="1" id="qall">See all ${qa.length}</button><button class="btn icon sm qnav" data-qnav="-1" aria-label="Previous tasks">‹</button><button class="btn icon sm qnav" data-qnav="1" aria-label="More tasks">›</button></div><div class="qrow" id="qrow">${qa.map(q=>`<div class="card qai${qaDone.has(q[0])?" dn":""}" style="--k:var(--${q[2]})"><span class="qic">${IC2[q[1]]}</span><div class="qt">${q[3]}</div><div class="qs">${q[4]}</div><div class="qf"><span>${q[5]}</span><button class="btn sm" data-qa="${q[0]}">${qaDone.has(q[0])?"Done":q[6]}</button></div></div>`).join("")}</div></section>
 
  <section class="card chartc" style="position:relative" aria-label="Hiring activity"><div class="chead"><div><h2 class="h3x">Hiring activity</h2><p>Every stage on one timeline, last 18 days. Hover to see each day.</p></div><div class="legend">${SER.map(([nm,c,d])=>`<button data-ser="${c}" aria-pressed="${!hidden.has(c)}" class="${hidden.has(c)?"off":""}" style="--c:${HEX[c]}"><i></i>${nm}<span class="mono">${d.reduce((a,b)=>a+b,0)}</span></button>`).join("")}</div></div><div class="kstrip">${[["Applied","148","cy","users","<b>+71</b> after the LinkedIn post","pipeline"],["In process","11","vi","flow",`${you.length} are waiting on you`,"pipeline"],["Overdue","1","r","alert","Gabriel, 6 days without a reply","overdue"],["Days to decide","2.4","li","clock","<b>Under</b> your 4-day target","review"]].map(k=>`<button class="kpi2" data-kpi="${k[5]}" style="--k:var(--${k[2]})"><div class="kl"><span class="kic">${IC2[k[3]]}</span>${k[0]}</div><div class="kv" data-cnt="${k[1]}">${k[1]}</div><div class="kd">${k[4]}</div></button>`).join("")}</div><svg id="chart" role="img" aria-label="Daily applications, screens, interviews, final rounds and offers over 18 days"></svg><div class="ctip" id="ctip"></div>
  <div class="ins">${INS.map((x,i)=>`<div class="insi" style="--c:${HEX[x[0]]}"><b>${x[1]}</b><p>${x[2]}</p><button class="btn sm" data-ins="${i}">${x[3]}</button></div>`).join("")}</div></section>
  `;
  $("#ov").classList.remove("ovin");void $("#ov").offsetWidth;$("#ov").classList.add("ovin");
  requestAnimationFrame(drawChart);
- {const r=$("#qrow");if(r){const up=()=>{const w=r.clientWidth/4,i=Math.round(r.scrollLeft/w);$("#qpos").textContent=`${i+1}–${Math.min(i+4,r.children.length)} of ${r.children.length}`};r.addEventListener("scroll",up,{passive:true})}}
+ {const r=$("#qrow");if(r){const up=()=>{r.classList.toggle("atend",r.scrollLeft+r.clientWidth>=r.scrollWidth-4);const w=r.children[0].offsetWidth+14,i=Math.round(r.scrollLeft/w);$("#qpos").textContent=`${i+1}–${Math.min(i+4,r.children.length)} of ${r.children.length}`};r.addEventListener("scroll",up,{passive:true})}}
  $$(".kv[data-cnt]").forEach(el=>{const t=+el.dataset.cnt,dec=el.dataset.cnt.includes(".")?1:0,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);el.textContent=(t*e).toFixed(dec);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
 }
 document.addEventListener("mousemove",e=>{const c=e.target.closest(".pk");if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*12}deg) translateZ(10px)`;c.style.setProperty("--mx",px*100+"%");c.style.setProperty("--my",py*100+"%")});
@@ -1270,7 +1283,8 @@ document.addEventListener("click",e=>{
  if(t.matches("[data-go]"))return go(t.dataset.go);
  if(t.matches("[data-ins]"))return INS[+t.dataset.ins][4]();
  if(t.matches("[data-kpi]")){const k=t.dataset.kpi;if(k==="overdue"){fil="stuck";go("pipeline");$$("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f==="stuck"));return renderBoard()}if(k==="pipeline"){fil="all";$$("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f==="all"))}return go(k)}
- if(t.matches("[data-qnav]")){const r=$("#qrow");r.scrollBy({left:+t.dataset.qnav*r.clientWidth,behavior:"smooth"});return}
+ if(t.matches("[data-qall]")){const r=$("#qrow"),on=r.classList.toggle("all");t.textContent=on?"Show less":`See all ${r.children.length}`;$$(".qnav").forEach(b=>b.hidden=on);$("#qpos").hidden=on;return}
+ if(t.matches("[data-qnav]")){const r=$("#qrow");r.scrollBy({left:+t.dataset.qnav*(r.children[0].offsetWidth+14)*4,behavior:"smooth"});return}
  if(t.matches("[data-qa]")){const q=t.dataset.qa;if(qaDone.has(q))return;if(q==="screen"){go("review");return}qaDone.add(q);const msg={score:"Reminder sent to Nora",nudge:"Reminder sent to Gabriel",update:"Update sent to 23 applicants",kit:"Panel kit sent to Nora, Ivan and Camila",refs:"Reference request sent to Pablo",qs:"Inbox opens in Gmail, replies sync here",low:"14 low matches added to your queue"}[q];if(q==="nudge"){const g=byId(9);if(g)g.wait=["cand",0,"Reminder sent today"]}renderOverview();return toast(msg)}
  if(t.matches("[data-sel]"))return select(+t.dataset.sel);
  if(t.matches("[data-ser]")){const c=t.dataset.ser;hidden.has(c)?hidden.delete(c):hidden.add(c);t.classList.toggle("off");t.setAttribute("aria-pressed",!hidden.has(c));return drawChart()}
