@@ -2,7 +2,7 @@
 
 An AI-assisted applicant tracking system where the AI sorts and explains candidates, and the recruiter makes every call.
 
-Portfolio case by **Franco Cuzari**, Senior Product Designer: *One brief, eight AI tools, one human decision.*
+Designed by **Franco Cuzari**, Senior Product Designer: *One brief, eight AI tools, one human decision.*
 
 - Home: your next decision, urgency at a glance, one-click shortcuts for the small things that stall a hire
 - Review: one candidate at a time, every AI claim linked to its source, decide with one key
